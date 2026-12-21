@@ -1,0 +1,35 @@
+name: Java Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure Git SHA-256
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compiling Java...
+        run: javac java/Main.java
+
+      - name: Executing
+        run: java -cp java Main
+
+      - name: Finalized!
+        run: echo "Finalized!"
